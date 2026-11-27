@@ -1,0 +1,28 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TabSync | Settings Manager</title>
+  </head>
+  <body>
+    <script>
+  try {
+    const savedSettings = localStorage.getItem('tabsync-preferences');
+
+    if (savedSettings) {
+      const settings = JSON.parse(savedSettings);
+
+      if (settings.darkMode === true) {
+        document.body.classList.add('dark-mode');
+      }
+    }
+  } catch (error) {
+    console.log('Could not load saved theme');
+  }
+</script>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
